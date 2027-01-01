@@ -179,7 +179,7 @@ export default function HomePage() {
                 <div className="flex flex-col items-center">
                   <div className="rounded-lg bg-[#003580] px-4 py-3">
                     <span className="text-2xl font-bold text-white">
-                      9.0
+                      9.1
                     </span>
                   </div>
 
