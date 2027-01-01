@@ -7,9 +7,6 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 
 const HERO_SLIDES = [
-  "images/1/885441588.jpg",
-  "images/2/885270233.jpg",
-  "images/2/885285408.jpg",
   "images/3/883267616.jpg",
   "images/3/882828479.jpg",
   "images/3/882832927.jpg",
