@@ -5,11 +5,11 @@ import Image from "next/image";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Lightbox from "../components/Lightbox";
-import BookingModal from "../components/BookingModal";
+import BookingEnquiry from "../components/BookingEnquiry";
 
 const MAX_THUMBNAILS = 5;
 
-function RoomGallery({
+export function RoomGallery({
   name,
   images,
   renovationSticker,
@@ -160,123 +160,9 @@ const AMENITY_ICONS: Record<string, React.ReactNode> = {
   ),
 };
 
-type Room = {
-  name: string;
-  description: string;
-  images: string[];
-  amenities: string[];
-  beds: string;
-  active?: boolean;
-  renovationSticker?: string;
-  photoNotice?: string;
-};
+import { ACTIVE_ROOMS, getGuestCapacity, getViewType, ROOMS, SHARED_AMENITIES } from "./room-data";
 
-const BED_ICON = (
-  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 11h18v8H3zM3 11V8a2 2 0 012-2h6a2 2 0 012 2v3M13 11V8a2 2 0 012-2h4a2 2 0 012 2v3M5 19v2m14-2v2" />
-  </svg>
-);
-
-const ROOMS: Room[] = [
-  {
-    name: "Studio 5 – Sunset Suite",
-    description:
-      "Newly renovated in 2026 with a fresh, modern design. This studio captures the golden Kefalonian sunsets over the port of Argostoli. Complete with a full kitchen, premium bedding, and a spacious balcony for evening relaxation.",
-    images: [
-      "/images/5/846208714.jpg",
-      "/images/5/846165649.jpg",
-      "/images/5/846165384.jpg",
-      "/images/5/846165780.jpg",
-      "/images/5/846165847.jpg",
-      "/images/5/846165892.jpg",
-      "/images/5/846165988.jpg",
-      "/images/5/846208815.jpg",
-      "/images/5/846208920.jpg",
-      "/images/5/846208960.jpg",
-    ],
-    renovationSticker: "Renovated April 2026",
-    beds: "1 double bed",
-    amenities: ["Renovated 2026", "Port View", "Air Conditioning", "Full Kitchen", "Cookware & Utensils", "Refrigerator", "Coffee Maker", "Free Wi-Fi", "Flat-Screen TV", "Private Balcony", "Private Bathroom", "Hair Dryer", "Iron", "Towels & Linens"],
-  },
-  {
-    name: "Studio 6 – Ionian Blue",
-    description:
-      "Freshly renovated in 2026 and inspired by the blues of the Ionian Sea. This studio features stunning port views, contemporary interiors, and everything you need for a comfortable and stylish stay.",
-    images: [
-      "/images/6/870545476.jpg",
-      "/images/6/870567315.jpg",
-      "/images/6/784467690.jpg",
-      "/images/6/843453787.jpg",
-      "/images/6/843453868.jpg",
-        ],
-    renovationSticker: "Renovated April 2026",
-    beds: "2 single beds",
-    amenities: ["Renovated 2026", "Port View", "Air Conditioning", "Full Kitchen", "Cookware & Utensils", "Refrigerator", "Coffee Maker", "Free Wi-Fi", "Flat-Screen TV", "Private Balcony", "Private Bathroom", "Hair Dryer", "Iron", "Towels & Linens"],
-  },
-  {
-    name: "Studio 3 – Port Panorama",
-    description:
-      "Freshly renovated in 2026, this studio offers breathtaking views of the port of Argostoli. Completely redesigned with modern furnishings, a fully equipped kitchen, and a private balcony where you can watch the boats come and go.",
-    images: [
-      "/images/3/882826293.jpg",
-      "/images/3/882827172.jpg",
-      "/images/3/882828479.jpg",  
-      "/images/3/882829140.jpg",
-      "/images/3/882829655.jpg",
-      "/images/3/882832086.jpg",
-      "/images/3/882827555.jpg", 
-      "/images/3/882832927.jpg",
-      "/images/3/883267143.jpg",
-      "/images/3/883267143.jpg",
-    ],
-    photoNotice: "Renovated April 2026",
-    beds: "1 double bed & 1 single bed",
-    amenities: ["Renovated 2026", "Port View", "Air Conditioning", "Full Kitchen", "Cookware & Utensils", "Refrigerator", "Coffee Maker", "Free Wi-Fi", "Flat-Screen TV", "Private Balcony", "Private Bathroom", "Hair Dryer", "Iron", "Towels & Linens"],
-  },
-  {
-    name: "Studio 4 – Harbour View",
-    description:
-      "Enjoy uninterrupted views of the harbour from this cozy and well-appointed studio. Fully equipped with a complete kitchen, air conditioning, and all the comforts you need for an unforgettable stay in Kefalonia.",
-    images: [
-      "/images/4/868517932.jpg",
-      "/images/4/866000831.jpg",
-      "/images/4/868516605.jpg",
-      "/images/4/868516694.jpg",
-      "/images/4/869464530.jpg",
-      "/images/4/869464670.jpg",
-      "/images/4/870531592.jpg",
-      "/images/4/870534292.jpg",
-      "/images/4/870540613.jpg",
-      "/images/4/870892796.jpg",
-      "/images/4/876049056.jpg",
-      "/images/4/885436011.jpg",
-      "/images/4/885437078.jpg",
-      '/images/4/room4.png',
-      '/images/4/room41.png',
-      '/images/4/room42.png',
-      '/images/4/room43.png',
-      '/images/4/room44.png'
-    ],
-    photoNotice: "Renovated April 2026",
-    beds: "3 single beds",
-    amenities: ["Port View", "Air Conditioning", "Full Kitchen", "Cookware & Utensils", "Refrigerator", "Coffee Maker", "Free Wi-Fi", "Flat-Screen TV", "Private Balcony", "Private Bathroom", "Hair Dryer", "Iron", "Towels & Linens"],
-  },
-];
-
-const ACTIVE_ROOMS = ROOMS.filter((room) => room.active !== false);
-
-function getGuestCapacity(beds: string) {
-  return [...beds.matchAll(/(\d+)\s+(single|double)\s+bed/g)].reduce(
-    (capacity, [, count, type]) => capacity + Number(count) * (type === "double" ? 2 : 1),
-    0,
-  );
-}
-
-function getViewType(room: Room) {
-  return room.amenities.find((amenity) => amenity.endsWith("View")) || "View not specified";
-}
-
-function getDistinguishingFeatures(room: Room) {
+function getDistinguishingFeatures(room: (typeof ROOMS)[number]) {
   return room.amenities.filter((amenity) =>
     ["Renovated 2026", "Port View", "Garden View", "Spacious", "Up to 4 Guests"].includes(amenity),
   );
@@ -305,16 +191,11 @@ export default function AccommodationPage() {
   const [bedFilter, setBedFilter] = useState("all");
 
   const roomOptions = useMemo(() => {
-    const commonAmenities = ACTIVE_ROOMS.reduce<string[]>((common, room, index) => {
-      if (index === 0) return [...room.amenities];
-      return common.filter((amenity) => room.amenities.includes(amenity));
-    }, []);
-
     return {
       guests: [...new Set(ACTIVE_ROOMS.map((room) => getGuestCapacity(room.beds)))].sort((a, b) => a - b),
       views: [...new Set(ACTIVE_ROOMS.map(getViewType))],
       beds: [...new Set(ACTIVE_ROOMS.map((room) => room.beds))],
-      commonAmenities,
+      commonAmenities: SHARED_AMENITIES,
     };
   }, []);
 
@@ -335,12 +216,7 @@ export default function AccommodationPage() {
           onClose={() => setLightbox(null)}
         />
       )}
-      {bookingRoom && (
-        <BookingModal
-          roomName={bookingRoom}
-          onClose={() => setBookingRoom(null)}
-        />
-      )}
+      {bookingRoom && <BookingEnquiry initialRoomName={bookingRoom} onClose={() => setBookingRoom(null)} />}
 
       {/* Hero Banner */}
       <section className="relative h-[42vh] min-h-[320px]">

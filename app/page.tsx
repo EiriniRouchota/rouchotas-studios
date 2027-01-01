@@ -127,7 +127,7 @@ export default function HomePage() {
           <p className="text-base sm:text-xl lg:text-2xl font-light max-w-2xl text-white/90 px-4">Beautiful studios. Authentic island hospitality.</p>
           <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 mt-9">
             <a href="#studios" className="button-primary bg-accent hover:bg-accent-light">Check Availability</a>
-            <a href="/accommodation" className="button-secondary !border-white/60 !bg-white/10 !text-white hover:!bg-white hover:!text-primary-dark backdrop-blur-sm">Explore Our Studios</a>
+            <Link href="/accommodation" className="button-secondary !border-white/60 !bg-white/10 !text-white hover:!bg-white hover:!text-primary-dark backdrop-blur-sm">Explore Our Studios</Link>
           </div>
         </div>
         <div className="absolute bottom-7 left-1/2 -translate-x-1/2 flex items-center gap-3 z-10" role="group" aria-label="Hero slideshow controls">
