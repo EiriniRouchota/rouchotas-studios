@@ -65,28 +65,28 @@ export default function ExperiencesPage() {
       <Header />
 
       {/* Hero Banner */}
-      <section className="relative h-[40vh] min-h-[300px]">
+      <section className="relative h-[42vh] min-h-[320px]">
         <Image
           src="/images/general/experiences.jpg"
           alt="Kefalonia experiences"
           fill
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-primary-dark/50" />
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white px-4">
-          <p className="text-xs sm:text-base uppercase tracking-[0.2em] sm:tracking-[0.3em] mb-3">
+        <div className="absolute inset-0 bg-primary-dark/65" />
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white px-5">
+          <p className="text-xs sm:text-sm uppercase tracking-[0.24em] sm:tracking-[0.32em] mb-4 text-white/85">
             Discover
           </p>
-          <h1 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-bold">
+          <h1 className="font-heading text-4xl sm:text-6xl lg:text-7xl font-semibold leading-none text-white">
             Kefalonia Experiences
           </h1>
         </div>
       </section>
 
       {/* Intro */}
-      <section className="py-14 sm:py-20 bg-sand">
+      <section className="py-16 sm:py-24 bg-sand">
         <div className="w-full flex justify-center px-4 sm:px-6 lg:px-8">
-          <p className="text-body-light leading-relaxed text-sm sm:text-base text-center max-w-3xl">
+          <p className="text-body-light leading-relaxed text-base sm:text-lg text-center max-w-3xl">
             Kefalonia is more than just a destination -- it&apos;s an experience.
             From pristine beaches and wild nature to local flavours and vibrant
             nightlife, the island offers something for everyone. And from
@@ -102,10 +102,10 @@ export default function ExperiencesPage() {
           id={exp.id}
           className="relative"
         >
-          <div className="grid lg:grid-cols-2 gap-4 lg:gap-8 min-h-[400px] lg:min-h-[500px]">
+          <div className="grid lg:grid-cols-2 gap-0 lg:gap-8 min-h-[400px] lg:min-h-[500px]">
             {/* Photo */}
             <div
-              className={`relative h-64 sm:h-80 lg:h-auto rounded-xl overflow-hidden ${
+              className={`relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:min-h-[500px] overflow-hidden ${
                 index % 2 === 1 ? "lg:order-2" : ""
               }`}
             >
@@ -119,19 +119,18 @@ export default function ExperiencesPage() {
 
             {/* Text */}
             <div
-              className={`flex flex-col justify-center py-10 sm:py-14 px-8 sm:px-12 lg:px-16 xl:px-20 ${
+              className={`flex flex-col justify-center py-14 sm:py-16 px-6 sm:px-12 lg:px-16 xl:px-20 ${
                 index % 2 === 0 ? "bg-white" : "bg-sand"
               } ${index % 2 === 1 ? "lg:order-1" : ""}`}
             >
-              <p className="text-accent uppercase tracking-[0.3em] text-xs mb-2">
+              <p className="eyebrow mb-4">
                 {exp.subtitle}
               </p>
-              <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl text-primary-dark mb-4">
+              <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl mb-5">
                 {exp.title}
               </h2>
-              <br />
               <div className="w-12 h-0.5 bg-accent mb-6" />
-              <p className="text-body-light leading-relaxed text-sm sm:text-base max-w-lg">
+              <p className="text-body-light leading-relaxed text-base sm:text-lg max-w-lg">
                 {exp.description}
               </p>
             </div>
@@ -139,7 +138,7 @@ export default function ExperiencesPage() {
         </section>
       ))}
 
-      <div className="py-10 sm:py-16 bg-sand" />
+      <div className="section-rule max-w-5xl mx-auto" />
 
       <Footer />
     </>

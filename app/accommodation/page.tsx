@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import Image from "next/image";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -166,6 +166,7 @@ type Room = {
   images: string[];
   amenities: string[];
   beds: string;
+  active?: boolean;
   renovationSticker?: string;
   photoNotice?: string;
 };
@@ -262,6 +263,25 @@ const ROOMS: Room[] = [
   },
 ];
 
+const ACTIVE_ROOMS = ROOMS.filter((room) => room.active !== false);
+
+function getGuestCapacity(beds: string) {
+  return [...beds.matchAll(/(\d+)\s+(single|double)\s+bed/g)].reduce(
+    (capacity, [, count, type]) => capacity + Number(count) * (type === "double" ? 2 : 1),
+    0,
+  );
+}
+
+function getViewType(room: Room) {
+  return room.amenities.find((amenity) => amenity.endsWith("View")) || "View not specified";
+}
+
+function getDistinguishingFeatures(room: Room) {
+  return room.amenities.filter((amenity) =>
+    ["Renovated 2026", "Port View", "Garden View", "Spacious", "Up to 4 Guests"].includes(amenity),
+  );
+}
+
 const LOBBY_PHOTOS = [
   {
     src: "/images/general/lobby_entry.jpg",
@@ -280,6 +300,30 @@ const LOBBY_IMAGES = LOBBY_PHOTOS.map((photo) => photo.src);
 export default function AccommodationPage() {
   const [lightbox, setLightbox] = useState<{ images: string[]; index: number } | null>(null);
   const [bookingRoom, setBookingRoom] = useState<string | null>(null);
+  const [guestFilter, setGuestFilter] = useState("all");
+  const [viewFilter, setViewFilter] = useState("all");
+  const [bedFilter, setBedFilter] = useState("all");
+
+  const roomOptions = useMemo(() => {
+    const commonAmenities = ACTIVE_ROOMS.reduce<string[]>((common, room, index) => {
+      if (index === 0) return [...room.amenities];
+      return common.filter((amenity) => room.amenities.includes(amenity));
+    }, []);
+
+    return {
+      guests: [...new Set(ACTIVE_ROOMS.map((room) => getGuestCapacity(room.beds)))].sort((a, b) => a - b),
+      views: [...new Set(ACTIVE_ROOMS.map(getViewType))],
+      beds: [...new Set(ACTIVE_ROOMS.map((room) => room.beds))],
+      commonAmenities,
+    };
+  }, []);
+
+  const filteredRooms = ACTIVE_ROOMS.filter((room) => {
+    const matchesGuests = guestFilter === "all" || getGuestCapacity(room.beds) === Number(guestFilter);
+    const matchesView = viewFilter === "all" || getViewType(room) === viewFilter;
+    const matchesBeds = bedFilter === "all" || room.beds === bedFilter;
+    return matchesGuests && matchesView && matchesBeds;
+  });
 
   return (
     <>
@@ -299,7 +343,7 @@ export default function AccommodationPage() {
       )}
 
       {/* Hero Banner */}
-      <section className="relative h-[40vh] min-h-[300px]">
+      <section className="relative h-[42vh] min-h-[320px]">
         <Image
           src="/images/3/882827555.jpg"
           alt="Rouchotas Studios - Accommodation"
@@ -307,131 +351,143 @@ export default function AccommodationPage() {
           className="object-cover"
           priority
         />
-        <div className="absolute inset-0 bg-primary-dark/60" />
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white px-4">
-          <p className="text-xs sm:text-base uppercase tracking-[0.2em] sm:tracking-[0.3em] mb-3">
+        <div className="absolute inset-0 bg-primary-dark/65" />
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white px-5">
+          <p className="text-xs sm:text-sm uppercase tracking-[0.24em] sm:tracking-[0.32em] mb-4 text-white/85">
             Accommodation
           </p>
-          <h1 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-bold">
+          <h1 className="font-heading text-4xl sm:text-6xl lg:text-7xl font-semibold leading-none text-white">
             Our Studios
           </h1>
         </div>
       </section>
 
-      {/* Intro */}
-      <section className="py-14 sm:py-20 bg-sand">
-        
-        <br></br>
-        <div className="w-full px-4 sm:px-6 lg:px-8">
-          <div className="w-full rounded-2xl border border-primary/20 bg-white/60 backdrop-blur-sm px-6 py-7 sm:px-10 sm:py-9 text-center shadow-[0_10px_30px_rgba(38,56,74,0.08)]">
-            <p className="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-primary font-semibold mb-3">
-              Your Stay At A Glance
-            </p>
-            <h2 className="font-heading text-primary-dark text-2xl sm:text-3xl mb-4">
-              All Seven Studios, Fully Equipped
+      <section className="py-16 sm:py-24 bg-sand">
+        <div className="page-inset">
+          <div className="max-w-3xl mx-auto text-center mb-12">
+            <p className="eyebrow text-primary mb-4">Your stay at a glance</p>
+            <h2 className="font-heading text-4xl sm:text-5xl mb-5">
+              {ACTIVE_ROOMS.length} studios, thoughtfully equipped
             </h2>
-            <p className="text-primary-dark/90 leading-relaxed text-base sm:text-lg">
-              All seven studios are fully equipped with everything you need for a
-              comfortable stay, just like home. Every studio includes a private
-              balcony, air conditioning, a complete kitchen with cookware, free Wi-Fi,
-              and more, all in the heart of Argostoli with port or garden views.
+            <p className="text-body-light text-base sm:text-lg leading-relaxed">
+              Browse the active room listings below and choose the studio that best fits your stay in Argostoli.
             </p>
           </div>
-          <br></br>
+
+          <div className="grid sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-white border border-primary/10 shadow-sm mb-12">
+            <label className="text-xs font-semibold uppercase tracking-wider text-primary-dark">
+              Guests
+              <select value={guestFilter} onChange={(event) => setGuestFilter(event.target.value)} className="mt-2 w-full rounded-lg border border-primary/15 bg-sand px-3 py-3 text-sm font-normal normal-case tracking-normal text-body focus:border-accent">
+                <option value="all">Any capacity</option>
+                {roomOptions.guests.map((guests) => <option key={guests} value={guests}>{guests} guests</option>)}
+              </select>
+            </label>
+            <label className="text-xs font-semibold uppercase tracking-wider text-primary-dark">
+              View type
+              <select value={viewFilter} onChange={(event) => setViewFilter(event.target.value)} className="mt-2 w-full rounded-lg border border-primary/15 bg-sand px-3 py-3 text-sm font-normal normal-case tracking-normal text-body focus:border-accent">
+                <option value="all">Any view</option>
+                {roomOptions.views.map((view) => <option key={view} value={view}>{view}</option>)}
+              </select>
+            </label>
+            <label className="text-xs font-semibold uppercase tracking-wider text-primary-dark">
+              Bed configuration
+              <select value={bedFilter} onChange={(event) => setBedFilter(event.target.value)} className="mt-2 w-full rounded-lg border border-primary/15 bg-sand px-3 py-3 text-sm font-normal normal-case tracking-normal text-body focus:border-accent">
+                <option value="all">Any configuration</option>
+                {roomOptions.beds.map((beds) => <option key={beds} value={beds}>{beds}</option>)}
+              </select>
+            </label>
+          </div>
+
+          <p className="text-sm text-body-light mb-5" aria-live="polite">
+            Showing {filteredRooms.length} of {ACTIVE_ROOMS.length} active studios
+          </p>
+
+          {filteredRooms.length > 0 ? (
+            <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+              {filteredRooms.map((room) => {
+                const capacity = getGuestCapacity(room.beds);
+                const viewType = getViewType(room);
+                const features = getDistinguishingFeatures(room);
+
+                return (
+                  <article key={room.name} className="flex flex-col overflow-hidden rounded-2xl bg-white border border-primary/10 shadow-[0_1rem_2.5rem_rgba(37,75,90,0.08)]">
+                    <button
+                      type="button"
+                      className="image-frame relative aspect-[4/3] rounded-none cursor-pointer group"
+                      onClick={() => setLightbox({ images: room.images, index: 0 })}
+                      aria-label={`View photos of ${room.name}`}
+                    >
+                      <Image src={room.images[0]} alt={room.name} fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
+                      {(room.renovationSticker || room.photoNotice) && (
+                        <span className="absolute top-4 left-4 rounded-full bg-accent px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-primary-dark">
+                          {room.renovationSticker || room.photoNotice}
+                        </span>
+                      )}
+                      <span className="absolute bottom-4 right-4 rounded-full bg-primary-dark/75 px-3 py-1.5 text-xs text-white backdrop-blur-sm">
+                        {room.images.length} photos
+                      </span>
+                    </button>
+
+                    <div className="flex flex-1 flex-col p-6">
+                      <h2 className="font-heading text-3xl mb-3">{room.name}</h2>
+                      <p className="text-body-light text-sm leading-relaxed mb-5">{room.description}</p>
+
+                      <dl className="grid grid-cols-2 gap-3 border-y border-primary/10 py-4 mb-5 text-sm">
+                        <div><dt className="text-[10px] uppercase tracking-wider text-body-light">Guests</dt><dd className="font-semibold text-primary-dark mt-1">Up to {capacity}</dd></div>
+                        <div><dt className="text-[10px] uppercase tracking-wider text-body-light">View</dt><dd className="font-semibold text-primary-dark mt-1">{viewType}</dd></div>
+                        <div className="col-span-2"><dt className="text-[10px] uppercase tracking-wider text-body-light">Beds</dt><dd className="font-semibold text-primary-dark mt-1">{room.beds}</dd></div>
+                      </dl>
+
+                      <div className="min-h-16 mb-6">
+                        <p className="text-[10px] uppercase tracking-wider text-body-light mb-2">Highlights</p>
+                        <div className="flex flex-wrap gap-2">
+                          {features.map((feature) => <span key={feature} className="rounded-full bg-sand px-3 py-1.5 text-xs text-primary-dark">{feature}</span>)}
+                        </div>
+                      </div>
+
+                      <div className="mt-auto grid grid-cols-2 gap-3">
+                        <button type="button" onClick={() => setLightbox({ images: room.images, index: 0 })} className="button-secondary !px-3 !text-[0.62rem]">View Studio</button>
+                        <button type="button" onClick={() => setBookingRoom(room.name)} className="button-primary !px-3 !text-[0.62rem] cursor-pointer">Request Availability</button>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="rounded-2xl bg-white border border-primary/10 p-10 text-center">
+              <p className="text-body-light">No active studios match these filters.</p>
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Rooms */}
-      <section className="py-14 sm:py-20 bg-sand-dark">
-        <div className="w-full px-4 sm:px-6 lg:px-8">
-          <div className="space-y-32 sm:space-y-40">
-            {ROOMS.map((room, index) => (
-              // Use explicit sticker text when provided (e.g. Renovated April 2026).
-              // Fall back to amenity-based badge for existing renovated rooms.
-              <div
-                key={room.name}
-                className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-stretch"
-              >
-                <div className={`flex flex-col ${index % 2 === 1 ? "lg:order-2" : ""}`}>
-                  <RoomGallery
-                    name={room.name}
-                    images={room.images}
-                    renovationSticker={room.renovationSticker}
-                    showRenovationBadge={
-                      Boolean(room.renovationSticker || room.amenities.includes("Renovated 2026"))
-                    }
-                    onOpenLightbox={(images, imageIndex) =>
-                      setLightbox({ images, index: imageIndex })
-                    }
-                  />
+      <section className="bg-primary-dark text-white py-16 sm:py-20" aria-labelledby="amenities-heading">
+        <div className="page-inset">
+          <div className="max-w-3xl mx-auto text-center">
+            <p className="eyebrow text-accent mb-4">Included with every active listing</p>
+            <h2 id="amenities-heading" className="font-heading text-4xl sm:text-5xl text-white mb-8">Common amenities</h2>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+              {roomOptions.commonAmenities.map((amenity) => (
+                <div key={amenity} className="flex flex-col items-center gap-2 rounded-xl bg-white/10 px-3 py-4 text-center text-sm text-white/85">
+                  <span className="text-accent">{AMENITY_ICONS[amenity]}</span>
+                  {amenity}
                 </div>
-                <div className={`${index % 2 === 1 ? "lg:order-1" : ""} h-full flex flex-col justify-center`}>
-                  <div className="space-y-6">
-                    <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl text-primary-dark">
-                      {room.name}
-                    </h2>
-                    {room.photoNotice && (
-                      <p className="inline-block px-3 py-1.5 bg-accent/15 text-accent text-xs sm:text-sm font-semibold uppercase tracking-wider rounded-full">
-                        {room.photoNotice}
-                      </p>
-                    )}
-                    <br></br>
-                    <p className="text-body-light leading-relaxed text-sm sm:text-base">
-                      {room.description}
-                    </p>
-
-                    <div className="inline-flex items-center gap-4 rounded-2xl bg-gradient-to-r from-accent/15 via-white to-primary-light/20 px-5 py-4 shadow-[0_8px_24px_rgba(74,124,145,0.12)] border border-accent/25">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary-dark text-white shrink-0 shadow-md">
-                        {BED_ICON}
-                      </div>
-                      <div>
-                        <p className="text-[11px] uppercase tracking-[0.2em] text-accent font-semibold">
-                          Beds
-                        </p>
-                        <p className="font-heading text-lg sm:text-xl text-primary-dark">
-                          {room.beds}
-                        </p>
-                      </div>
-                    </div>
-
-                    <h3 className="text-primary-dark font-semibold text-sm uppercase tracking-widest">
-                      Amenities
-                    </h3>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                      {room.amenities.filter(a => a !== "Renovated 2026").map((amenity) => (
-                        <div key={amenity} className="flex items-center gap-2 text-body-light text-sm">
-                          <span className="text-primary shrink-0">
-                            {AMENITY_ICONS[amenity]}
-                          </span>
-                          {amenity}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                  <br></br>
-                  <button
-                    onClick={() => setBookingRoom(room.name)}
-                    className="mt-8 px-8 py-3 bg-primary hover:bg-primary-light text-white uppercase tracking-widest text-sm transition-colors cursor-pointer"
-                  >
-                    Book Now
-                  </button>
-                  <br></br>
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* Lobby Area */}
-      <section className="py-14 sm:py-20 bg-sand">
+      <section className="py-20 sm:py-28 bg-sand">
         <div className="w-full px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-[1fr_1.2fr] gap-10 lg:gap-14 items-center">
             <div>
-              <p className="text-accent uppercase tracking-[0.22em] text-xs sm:text-sm mb-3">
+              <p className="eyebrow mb-4">
                 Shared Lobby Area
               </p>
-              <h2 className="font-heading text-3xl sm:text-4xl text-primary-dark mb-5">
+              <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl mb-6">
                 Start Your Day In The Lobby
               </h2>
               <p className="text-body-light leading-relaxed text-sm sm:text-base">
@@ -469,8 +525,7 @@ export default function AccommodationPage() {
         </div>
       </section>
 
-      <div className="py-10 sm:py-16 bg-sand" />
-      <br></br>
+      <div className="section-rule max-w-5xl mx-auto" />
       <Footer />
     </>
   );
