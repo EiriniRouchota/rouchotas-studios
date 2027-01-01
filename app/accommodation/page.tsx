@@ -260,42 +260,6 @@ const ROOMS: Room[] = [
     beds: "3 single beds",
     amenities: ["Port View", "Air Conditioning", "Full Kitchen", "Cookware & Utensils", "Refrigerator", "Coffee Maker", "Free Wi-Fi", "Flat-Screen TV", "Private Balcony", "Private Bathroom", "Hair Dryer", "Iron", "Towels & Linens"],
   },
-  {
-    name: "Studio 7 – Captains Quarters",
-    description:
-      "Overlooking the bustling port of Argostoli, this studio is the perfect vantage point for watching island life unfold. Fully equipped kitchen, air conditioning, and a private balcony make this your ideal Kefalonian base.",
-    images: [
-      "/images/7/888282642.jpg",
-      "/images/7/888284906.jpg",
-      "/images/7/888287297.jpg",
-    ],
-    beds: "1 double bed",
-    amenities: ["Port View", "Air Conditioning", "Full Kitchen", "Cookware & Utensils", "Refrigerator", "Coffee Maker", "Free Wi-Fi", "Flat-Screen TV", "Private Balcony", "Private Bathroom", "Hair Dryer", "Iron", "Towels & Linens"],
-  },
-  {
-    name: "Studio 1 – The Grand",
-    description:
-      "Our most spacious studio, perfect for those who value extra room to relax. Features a generous living space with a fully equipped kitchen, modern air conditioning, and a private balcony. A true home away from home in the heart of Argostoli. Accommodates up to 4 guests.",
-    images: [
-      "/images/1/663423818.jpg",
-      "/images/1/870569896.jpg",
-      "/images/1/885441588.jpg",
-    ],
-    beds: "4 single beds",
-    amenities: ["Spacious", "Up to 4 Guests", "Air Conditioning", "Full Kitchen", "Cookware & Utensils", "Refrigerator", "Coffee Maker", "Free Wi-Fi", "Flat-Screen TV", "Private Balcony", "Private Bathroom", "Hair Dryer", "Iron", "Towels & Linens"],
-  },
-  {
-    name: "Studio 2 – Garden Retreat",
-    description:
-      "A peaceful studio overlooking the lush garden, fully equipped with everything you need for a comfortable stay. Wake up to the sound of birdsong and enjoy your morning coffee surrounded by Mediterranean greenery.",
-    images: [
-      "/images/2/885270233.jpg",
-      "/images/2/885270233.jpg",
-      "/images/2/885330029.jpg",
-    ],
-    beds: "3 single beds",
-    amenities: ["Garden View", "Air Conditioning", "Full Kitchen", "Cookware & Utensils", "Refrigerator", "Coffee Maker", "Free Wi-Fi", "Flat-Screen TV", "Private Balcony", "Private Bathroom", "Hair Dryer", "Iron", "Towels & Linens"],
-  },
 ];
 
 const LOBBY_PHOTOS = [
