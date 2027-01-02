@@ -9,8 +9,10 @@ import { ReviewSummary } from "./components/GuestReviews";
 
 const HERO_SLIDES = [
   { src: "/images/hero/debossetbridge.jpeg", alt: "Argostoli harbour and De Bosset bridge at sunset" },
-  { src: "/images/4/885437078.jpg", alt: "Breakfast served on a studio balcony overlooking the harbour" },
-  { src: "/images/4/885436011.jpg", alt: "Bright renovated studio dining area" },
+  { src: "/images/3/894530678.jpg", alt: "Updated interior of Studio 3" },
+  { src: "/images/4/937583535.jpg", alt: "Updated interior of Studio 4" },
+  { src: "/images/5/937587361.jpg", alt: "Updated interior of Studio 5" },
+  { src: "/images/6/902563930.jpg", alt: "Updated interior of Studio 6" },
   { src: "/images/hero/beach.jpeg", alt: "Turquoise water and a secluded Kefalonian beach" },
   { src: "/images/hero/melissani.jpeg", alt: "The blue waters of Melissani Cave in Kefalonia" },
 ];
@@ -26,19 +28,19 @@ const FEATURED_STUDIOS = [
   {
     name: "Studio 5 – Sunset Suite",
     description: "Newly renovated in 2026 with a spacious balcony and views towards the port of Argostoli.",
-    image: "/images/5/846208714.jpg",
+    image: "/images/5/937587361.jpg",
     alt: "Renovated Studio 5 interior",
   },
   {
     name: "Studio 6 – Ionian Blue",
     description: "Freshly renovated in 2026 with port views, contemporary interiors, and a private balcony.",
-    image: "/images/6/870545476.jpg",
+    image: "/images/6/902563930.jpg",
     alt: "Renovated Studio 6 interior",
   },
   {
     name: "Studio 3 – Port Panorama",
     description: "A renovated studio with port views, a fully equipped kitchen, and a private balcony.",
-    image: "/images/3/882826293.jpg",
+    image: "/images/3/894530678.jpg",
     alt: "Renovated Studio 3 interior",
   },
 ];
@@ -228,7 +230,7 @@ export default function HomePage() {
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="image-frame aspect-[3/4]"><Image src="/images/general/kefalonia-argostoli.gif" alt="Argostoli waterfront" fill className="object-cover" /></div>
-            <div className="image-frame aspect-[3/4] mt-10"><Image src="/images/4/885437078.jpg" alt="Studio balcony breakfast" fill className="object-cover" /></div>
+            <div className="image-frame aspect-[3/4] mt-10"><Image src="/images/4/937583535.jpg" alt="Updated Studio 4 interior" fill className="object-cover" /></div>
           </div>
         </div>
       </section>

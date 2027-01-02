@@ -2,8 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useState } from "react";
-import { GUIDE_CATEGORIES, GUIDE_ENTRIES, GUIDE_ITINERARIES, type GuideCategoryId, type GuideEntry } from "./guide-data";
+import { GUIDE_CATEGORIES, GUIDE_ENTRIES, GUIDE_ITINERARIES, type GuideEntry } from "./guide-data";
 
 const GuideMap = dynamic(() => import("./GuideMap"), { ssr: false });
 
@@ -82,8 +81,7 @@ function ItineraryCard({ itinerary }: { itinerary: (typeof GUIDE_ITINERARIES)[nu
 }
 
 export default function GuideExplorer() {
-  const [category, setCategory] = useState<GuideCategoryId | "all">("all");
-  const filteredEntries = GUIDE_ENTRIES.filter((entry) => category === "all" || entry.category === category);
+  const filteredEntries = GUIDE_ENTRIES;
 
   return (
     <>
@@ -98,13 +96,6 @@ export default function GuideExplorer() {
               </p>
             </div>
             <p className="text-sm text-body-light">{filteredEntries.length} guide {filteredEntries.length === 1 ? "entry" : "entries"}</p>
-          </div>
-          <div className="mt-8">
-            <label className="sr-only" htmlFor="guide-category">Filter by category</label>
-            <select id="guide-category" value={category} onChange={(event) => setCategory(event.target.value as GuideCategoryId | "all")} className="min-h-12 rounded-full border border-primary/15 bg-white px-5 text-sm text-body focus:border-accent focus:outline-none">
-              <option value="all">All categories</option>
-              {GUIDE_CATEGORIES.filter((item) => item.id !== "itineraries").map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
-            </select>
           </div>
         </div>
       </section>

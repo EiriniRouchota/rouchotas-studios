@@ -221,7 +221,7 @@ export default function AccommodationPage() {
       {/* Hero Banner */}
       <section className="relative h-[42vh] min-h-[320px]">
         <Image
-          src="/images/3/882827555.jpg"
+          src="/images/3/894530678.jpg"
           alt="Rouchotas Studios - Accommodation"
           fill
           className="object-cover"
