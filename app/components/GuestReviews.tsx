@@ -3,21 +3,24 @@ import { reviewConfig } from "../site-config";
 
 export function ReviewSummary({ compact = false }: { compact?: boolean }) {
   return (
-    <div className={`rounded-2xl border border-primary/10 bg-white ${compact ? "p-5" : "p-6 sm:p-8"}`}>
+    <div className={`rounded-3xl bg-primary-dark text-white shadow-[0_1rem_2.5rem_rgba(25,57,68,0.18)] ${compact ? "p-5" : "p-6 sm:p-8"}`}>
       <div className="flex items-center gap-4">
-        <div className="rounded-xl bg-[#003580] px-4 py-3 text-center text-white">
+        <div className="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-2xl border border-accent/60 bg-accent text-primary-dark shadow-lg">
           <span className="block text-2xl font-bold leading-none">{reviewConfig.overallRating.toFixed(2)}</span>
-          <span className="mt-1 block text-[10px] uppercase tracking-wider text-white/75">out of 10</span>
+          <span className="mt-1 block text-[9px] font-semibold uppercase tracking-wider">/ 10</span>
         </div>
         <div>
-          <p className="font-heading text-2xl text-primary-dark">Excellent</p>
-          <p className="text-sm text-body-light">
+          <div className="mb-1 flex gap-1 text-accent" aria-label="Excellent rating">
+            {"★".repeat(5)}
+          </div>
+          <p className="font-heading text-2xl text-white">Excellent</p>
+          <p className="text-sm text-white/70">
             {reviewConfig.reviewCount} reviews on {reviewConfig.platform}
           </p>
         </div>
       </div>
       {!compact && (
-        <p className="mt-5 border-t border-primary/10 pt-5 text-sm leading-relaxed text-body-light">
+        <p className="mt-5 border-t border-white/15 pt-5 text-sm leading-relaxed text-white/70">
           Current rating calculated from the supplied review export, updated {reviewConfig.lastUpdated}.
         </p>
       )}

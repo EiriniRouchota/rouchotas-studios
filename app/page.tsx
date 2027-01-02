@@ -122,13 +122,13 @@ export default function HomePage() {
         <button onClick={nextSlide} className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-10 w-11 h-11 flex items-center justify-center bg-primary-dark/45 hover:bg-primary-dark/70 border border-white/30 backdrop-blur-sm rounded-full transition-colors" aria-label="Next slide">
           <span aria-hidden="true">→</span>
         </button>
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white px-5 z-[5]">
-          <p className="text-xs sm:text-sm uppercase tracking-[0.24em] sm:tracking-[0.32em] mb-5 text-white/85">Argostoli, Kefalonia</p>
-          <h1 className="font-heading text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-semibold leading-[0.9] mb-6 max-w-5xl px-2 text-white">Your home by the Ionian Sea</h1>
-          <p className="text-base sm:text-xl lg:text-2xl font-light max-w-2xl text-white/90 px-4">Beautiful studios. Authentic island hospitality.</p>
+        <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center text-white z-[5]">
+          <p className="mb-5 text-xs uppercase tracking-[0.24em] text-hero-champagne sm:text-sm sm:tracking-[0.32em]">Argostoli, Kefalonia</p>
+          <h1 className="max-w-5xl px-2 mb-6 font-heading text-5xl font-semibold leading-[0.95] text-hero-ivory drop-shadow-[0_2px_10px_rgba(0,0,0,0.38)] sm:text-7xl md:text-8xl lg:text-9xl">Your home by the Ionian Sea</h1>
+          <p className="max-w-2xl px-4 text-base font-light text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.34)] sm:text-xl lg:text-2xl">Beautiful studios. Authentic island hospitality.</p>
           <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 mt-9">
-            <a href="#studios" className="button-primary bg-accent hover:bg-accent-light">Check Availability</a>
-            <Link href="/accommodation" className="button-secondary !border-white/60 !bg-white/10 !text-white hover:!bg-white hover:!text-primary-dark backdrop-blur-sm">Explore Our Studios</Link>
+            <a href="#studios" className="button-primary hero-primary">Check Availability</a>
+            <Link href="/accommodation" className="button-secondary hero-secondary">Explore Our Studios</Link>
           </div>
         </div>
         <div className="absolute bottom-7 left-1/2 -translate-x-1/2 flex items-center gap-3 z-10" role="group" aria-label="Hero slideshow controls">
@@ -241,7 +241,7 @@ export default function HomePage() {
             <p className="text-body-light leading-relaxed">From beaches and wild nature to local cuisine and vibrant nightlife, discover the island from Argostoli.</p>
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-            {[["Beaches & Sea", "/images/general/platis.jpg"], ["Local Cuisine", "/images/general/kitchen.jpeg"], ["Nature & Adventures", "/images/general/nature.jpg"], ["Nightlife & Events", "/images/general/night.jpg"]].map(([title, image]) => (
+            {[["Beaches & Sea", "/images/explore/myrtos.jpg"], ["Local Cuisine", "/images/explore/local-cuisine.png"], ["Nature & Adventures", "/images/explore/koutavos.jpeg"], ["Nightlife & Events", "/images/explore/evening.jpeg"]].map(([title, image]) => (
               <Link href="/experiences" key={title} className="group relative aspect-[3/4] overflow-hidden rounded-2xl">
                 <Image src={image} alt={title} fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/80 via-primary-dark/10 to-transparent" />

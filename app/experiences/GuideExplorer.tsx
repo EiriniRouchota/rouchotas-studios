@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { GUIDE_CATEGORIES, GUIDE_ENTRIES, GUIDE_ITINERARIES, type GuideCategoryId, type GuideEntry } from "./guide-data";
 
 const GuideMap = dynamic(() => import("./GuideMap"), { ssr: false });
@@ -82,16 +82,8 @@ function ItineraryCard({ itinerary }: { itinerary: (typeof GUIDE_ITINERARIES)[nu
 }
 
 export default function GuideExplorer() {
-  const [query, setQuery] = useState("");
   const [category, setCategory] = useState<GuideCategoryId | "all">("all");
-  const filteredEntries = useMemo(() => {
-    const normalizedQuery = query.trim().toLowerCase();
-    return GUIDE_ENTRIES.filter((entry) => {
-      const matchesCategory = category === "all" || entry.category === category;
-      const searchable = `${entry.name} ${entry.description} ${entry.location ?? ""}`.toLowerCase();
-      return matchesCategory && (!normalizedQuery || searchable.includes(normalizedQuery));
-    });
-  }, [category, query]);
+  const filteredEntries = GUIDE_ENTRIES.filter((entry) => category === "all" || entry.category === category);
 
   return (
     <>
@@ -102,14 +94,12 @@ export default function GuideExplorer() {
               <p className="eyebrow mb-3">The hosts&apos; field notes</p>
               <h2 className="font-heading text-4xl sm:text-5xl">A useful guide, not a generic list</h2>
               <p className="mt-4 max-w-2xl text-body-light">
-                Search the places and experiences already captured by the hosts. Details that still need checking are labelled clearly, so the guide stays useful and honest.
+                Explore the places and experiences already captured by the hosts. Details that still need checking are labelled clearly, so the guide stays useful and honest.
               </p>
             </div>
             <p className="text-sm text-body-light">{filteredEntries.length} guide {filteredEntries.length === 1 ? "entry" : "entries"}</p>
           </div>
-          <div className="mt-8 grid gap-4 md:grid-cols-[minmax(0,1fr)_auto]">
-            <label className="sr-only" htmlFor="guide-search">Search the guide</label>
-            <input id="guide-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search beaches, food, walks..." className="min-h-12 rounded-full border border-primary/15 bg-white px-5 text-sm text-body focus:border-accent focus:outline-none" />
+          <div className="mt-8">
             <label className="sr-only" htmlFor="guide-category">Filter by category</label>
             <select id="guide-category" value={category} onChange={(event) => setCategory(event.target.value as GuideCategoryId | "all")} className="min-h-12 rounded-full border border-primary/15 bg-white px-5 text-sm text-body focus:border-accent focus:outline-none">
               <option value="all">All categories</option>
@@ -127,7 +117,7 @@ export default function GuideExplorer() {
           {filteredEntries.length > 0 ? (
             <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">{filteredEntries.map((entry) => <EntryCard key={entry.id} entry={entry} />)}</div>
           ) : (
-            <div className="rounded-2xl bg-sand p-10 text-center text-body-light">No guide entries match that search yet.</div>
+            <div className="rounded-2xl bg-sand p-10 text-center text-body-light">No guide entries are available in this category yet.</div>
           )}
         </div>
       </section>

@@ -13,6 +13,9 @@
   --color-ocean-light: #537785;
   --color-body: #303b40;
   --color-body-light: #596568;
+  --color-hero-ivory: #f8f5ee;
+  --color-hero-champagne: #e3c89b;
+  --color-hero-petrol: #234c58;
 
   --font-heading: "Cormorant Garamond", Georgia, serif;
   --font-body: "Montserrat", "Helvetica Neue", Arial, sans-serif;
@@ -88,10 +91,36 @@ p {
 .hero-overlay {
   background: linear-gradient(
     to bottom,
-    rgba(25, 57, 68, 0.56) 0%,
-    rgba(37, 75, 90, 0.08) 42%,
-    rgba(25, 57, 68, 0.68) 100%
+    rgba(25, 57, 68, 0.24) 0%,
+    rgba(25, 57, 68, 0.3) 52%,
+    rgba(25, 57, 68, 0.36) 100%
   );
+}
+
+.hero-primary {
+  min-width: 11rem;
+  color: #fff;
+  background: var(--color-hero-petrol);
+  border-color: var(--color-hero-petrol);
+}
+
+.hero-primary:hover {
+  color: #fff;
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+.hero-secondary {
+  min-width: 11rem;
+  color: #fff;
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.78);
+}
+
+.hero-secondary:hover {
+  color: var(--color-primary-dark);
+  background: #fff;
+  border-color: #fff;
 }
 
 .section-divider {
