@@ -245,7 +245,12 @@ export default function HomePage() {
               <Link href="/experiences" key={title} className="group relative aspect-[3/4] overflow-hidden rounded-2xl">
                 <Image src={image} alt={title} fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/60 via-primary-dark/5 to-transparent" />
-                <h3 className="absolute bottom-5 left-5 right-5 font-heading text-2xl text-hero-champagne">{title}</h3>
+                <h3
+                  className="absolute bottom-5 left-5 right-5 font-heading text-2xl font-bold"
+                  style={{ color: "#e3c89b" }}
+                >
+                  {title}
+                </h3>
               </Link>
             ))}
           </div>
