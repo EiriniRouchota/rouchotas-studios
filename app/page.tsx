@@ -239,7 +239,7 @@ export default function HomePage() {
         <div className="page-inset">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <p className="eyebrow mb-4">Off the beaten track</p>
-            <h2 id="explore-heading" className="font-heading text-4xl text-hero-champagne sm:text-5xl lg:text-6xl mb-5">Explore Kefalonia</h2>
+            <h2 id="explore-heading" className="font-heading text-4xl sm:text-5xl lg:text-6xl mb-5" style={{ color: "#fff" }}>Explore Kefalonia</h2>
             <p className="text-white/75 leading-relaxed">From beaches and wild nature to local cuisine and vibrant nightlife, discover the island from Argostoli.</p>
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
