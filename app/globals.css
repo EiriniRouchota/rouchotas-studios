@@ -97,6 +97,19 @@ p {
   );
 }
 
+#hero h1.hero-heading {
+  color: #f8f5ee;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+#hero .hero-location {
+  color: #e3c89b;
+}
+
+#hero .hero-subtitle {
+  color: #fff;
+}
+
 .hero-primary {
   min-width: 11rem;
   color: #fff;

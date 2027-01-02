@@ -123,9 +123,9 @@ export default function HomePage() {
           <span aria-hidden="true">→</span>
         </button>
         <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center text-white z-[5]">
-          <p className="mb-5 text-xs uppercase tracking-[0.24em] text-hero-champagne sm:text-sm sm:tracking-[0.32em]">Argostoli, Kefalonia</p>
-          <h1 className="max-w-5xl px-2 mb-6 font-heading text-5xl font-semibold leading-[0.95] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.38)] sm:text-7xl md:text-8xl lg:text-9xl">Your home by the Ionian Sea</h1>
-          <p className="max-w-2xl px-4 text-base font-light text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.34)] sm:text-xl lg:text-2xl">Beautiful studios. Authentic island hospitality.</p>
+          <p className="hero-location mb-5 text-xs uppercase tracking-[0.24em] sm:text-sm sm:tracking-[0.32em]">Argostoli, Kefalonia</p>
+          <h1 className="hero-heading max-w-5xl px-2 mb-6 font-heading text-5xl font-semibold leading-[0.95] text-white sm:text-7xl md:text-8xl lg:text-9xl">Your home by the Ionian Sea</h1>
+          <p className="hero-subtitle max-w-2xl px-4 text-base font-light text-white sm:text-xl lg:text-2xl">Beautiful studios. Authentic island hospitality.</p>
           <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 mt-9">
             <a href="#studios" className="button-primary hero-primary">Check Availability</a>
             <Link href="/accommodation" className="button-secondary hero-secondary">Explore Our Studios</Link>
@@ -233,19 +233,19 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="experiences" className="bg-sand-dark py-20 sm:py-28" aria-labelledby="explore-heading">
+      <section id="experiences" className="bg-primary-dark py-20 sm:py-28" aria-labelledby="explore-heading">
         <div className="page-inset">
           <div className="text-center max-w-3xl mx-auto mb-12">
             <p className="eyebrow mb-4">Off the beaten track</p>
-            <h2 id="explore-heading" className="font-heading text-4xl sm:text-5xl lg:text-6xl mb-5">Explore Kefalonia</h2>
-            <p className="text-body-light leading-relaxed">From beaches and wild nature to local cuisine and vibrant nightlife, discover the island from Argostoli.</p>
+            <h2 id="explore-heading" className="font-heading text-4xl text-hero-champagne sm:text-5xl lg:text-6xl mb-5">Explore Kefalonia</h2>
+            <p className="text-white/75 leading-relaxed">From beaches and wild nature to local cuisine and vibrant nightlife, discover the island from Argostoli.</p>
           </div>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {[["Beaches & Sea", "/images/explore/myrtos.jpg"], ["Local Cuisine", "/images/explore/local-cuisine.png"], ["Nature & Adventures", "/images/explore/koutavos.jpeg"], ["Nightlife & Events", "/images/explore/evening.jpeg"]].map(([title, image]) => (
               <Link href="/experiences" key={title} className="group relative aspect-[3/4] overflow-hidden rounded-2xl">
                 <Image src={image} alt={title} fill className="object-cover transition-transform duration-500 group-hover:scale-105" />
-                <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/80 via-primary-dark/10 to-transparent" />
-                <h3 className="absolute bottom-5 left-5 right-5 font-heading text-2xl text-white">{title}</h3>
+                <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/60 via-primary-dark/5 to-transparent" />
+                <h3 className="absolute bottom-5 left-5 right-5 font-heading text-2xl text-hero-champagne">{title}</h3>
               </Link>
             ))}
           </div>
