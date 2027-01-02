@@ -110,6 +110,15 @@ p {
   color: #fff;
 }
 
+#accommodation-hero h1 {
+  color: #f8f5ee;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+#accommodation-hero .accommodation-label {
+  color: #e3c89b;
+}
+
 .hero-primary {
   min-width: 11rem;
   color: #fff;

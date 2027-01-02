@@ -219,17 +219,17 @@ export default function AccommodationPage() {
       {bookingRoom && <BookingEnquiry initialRoomName={bookingRoom} onClose={() => setBookingRoom(null)} />}
 
       {/* Hero Banner */}
-      <section className="relative h-[42vh] min-h-[320px]">
+      <section id="accommodation-hero" className="relative h-[42vh] min-h-[320px]">
         <Image
-          src="/images/3/894530678.jpg"
+          src="/images/5/937591872.jpg"
           alt="Rouchotas Studios - Accommodation"
           fill
           className="object-cover"
           priority
         />
-        <div className="absolute inset-0 bg-primary-dark/65" />
+        <div className="absolute inset-0 bg-gradient-to-b from-primary-dark/45 via-primary-dark/30 to-primary-dark/55" />
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center text-white px-5">
-          <p className="text-xs sm:text-sm uppercase tracking-[0.24em] sm:tracking-[0.32em] mb-4 text-white/85">
+          <p className="accommodation-label text-xs sm:text-sm uppercase tracking-[0.24em] sm:tracking-[0.32em] mb-4">
             Accommodation
           </p>
           <h1 className="font-heading text-4xl sm:text-6xl lg:text-7xl font-semibold leading-none text-white">
