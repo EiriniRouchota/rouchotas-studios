@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState, useRef, useCallback, useEffect } from "react";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import { ReviewSummary } from "./components/GuestReviews";
 
 const HERO_SLIDES = [
   { src: "/images/hero/debossetbridge.jpeg", alt: "Argostoli harbour and De Bosset bridge at sunset" },
@@ -186,21 +187,12 @@ export default function HomePage() {
 
       <section className="bg-white py-20 sm:py-24" aria-labelledby="reviews-heading">
         <div className="page-inset">
-          <div className="max-w-3xl mx-auto text-center">
+          <div className="max-w-3xl mx-auto text-center mb-8">
             <p className="eyebrow mb-4">Guest rating</p>
             <h2 id="reviews-heading" className="font-heading text-4xl sm:text-5xl mb-7">A stay guests rate highly</h2>
-            <div className="inline-flex items-center gap-5 rounded-2xl bg-sand px-6 py-5 border border-primary/10">
-              <div className="flex flex-col items-center">
-                <div className="rounded-lg bg-[#003580] px-4 py-3"><span className="text-2xl font-bold text-white">9.1</span></div>
-                <span className="mt-1 text-[11px] uppercase tracking-wider text-[#003580] font-semibold">Score</span>
-              </div>
-              <div className="h-14 w-px bg-primary/15" />
-              <div className="text-left">
-                <h3 className="font-semibold text-primary-dark text-lg">Excellent</h3>
-                <p className="text-sm text-body-light">Location, hospitality, comfort &amp; value — rated highly on Booking.com</p>
-              </div>
-            </div>
+            <div className="mx-auto max-w-md"><ReviewSummary compact /></div>
           </div>
+          <div className="text-center"><Link href="/reviews" className="button-secondary">Read guest reviews</Link></div>
         </div>
       </section>
 

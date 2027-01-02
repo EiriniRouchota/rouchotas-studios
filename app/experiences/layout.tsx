@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { siteName } from "../site-config";
 
 export const metadata: Metadata = {
-  title: "Kefalonia Experiences - Beaches, Nature, Cuisine & Nightlife",
+  title: "Rouchotas Local Guide - Explore Kefalonia",
   description:
-    "Discover the best of Kefalonia from Rouchotas Studios. Myrtos Beach, Caretta Caretta turtles, local cuisine, boat trips, scuba diving, Mount Ainos, and summer nightlife in Argostoli.",
+    "Rouchotas Studios' local guide to Kefalonia: beaches, attractions, food, nature, boat trips, events and host-recommended itineraries.",
   keywords: [
     "kefalonia beaches",
     "myrtos beach",
@@ -13,24 +13,25 @@ export const metadata: Metadata = {
     "caretta caretta turtles",
     "kefalonia boat trips",
     "kefalonia nightlife",
-    "holidays 2026 greece",
-    "kefalonia scuba diving",
+    "kefalonia villages",
+    "kefalonia local events",
+    "kefalonia itineraries",
   ],
   alternates: {
     canonical: "/experiences",
   },
   openGraph: {
-    title: `Kefalonia Experiences | ${siteName}`,
+    title: `Rouchotas Local Guide | ${siteName}`,
     description:
-      "Beaches, nature, cuisine, boat trips, diving and nightlife -- everything Kefalonia has to offer, all within reach from Rouchotas Studios.",
+      "An authentic local guide to beaches, food, nature, boat trips and days out from Rouchotas Studios.",
     url: "/experiences",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: `Kefalonia Experiences | ${siteName}`,
+    title: `Rouchotas Local Guide | ${siteName}`,
     description:
-      "Best things to do in Kefalonia: beaches, food, nature, cruises and nightlife around Argostoli.",
+      "Host notes for exploring Kefalonia from Rouchotas Studios.",
   },
 };
 

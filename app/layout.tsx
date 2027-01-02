@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import './globals.css';
-import { siteName, siteUrl } from "./site-config";
+import { reviewConfig, siteName, siteUrl } from "./site-config";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -119,9 +119,9 @@ export default function RootLayout({
               },
               aggregateRating: {
                 "@type": "AggregateRating",
-                ratingValue: "8.9",
+                ratingValue: String(reviewConfig.overallRating),
                 bestRating: "10",
-                ratingCount: "150",
+                ratingCount: String(reviewConfig.reviewCount),
                 itemReviewed: {
                   "@type": "LodgingBusiness",
                   name: "Rouchotas Studios by Viktor",
