@@ -158,30 +158,30 @@ const AMENITY_ICONS: Record<string, React.ReactNode> = {
   "Renovated 2026": (
     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m5 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
   ),
+  "Luggage storage": (
+    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6 8h12v12H6zM9 8V5a3 3 0 016 0v3M9 12v4m6-4v4M4 11h2m12 0h2" /></svg>
+  ),
+  "Public parking": (
+    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 21V3h6a5 5 0 010 10H7m0-6h6a1 1 0 010 2H7" /></svg>
+  ),
+  Elevator: (
+    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 3h14v18H5zM9 8l3-3 3 3m-3-3v8m-3 3l3 3 3-3m-3 3v-8" /></svg>
+  ),
 };
 
 import { ACTIVE_ROOMS, getGuestCapacity, getViewType, ROOMS, SHARED_AMENITIES } from "./room-data";
+
+const PROPERTY_PERKS = [
+  { name: "Luggage storage", description: "Secure storage for early arrivals and late departures." },
+  { name: "Public parking", description: "Conveniently located right across from the property." },
+  { name: "Elevator", description: "Easy access to the studios." },
+] as const;
 
 function getDistinguishingFeatures(room: (typeof ROOMS)[number]) {
   return room.amenities.filter((amenity) =>
     ["Renovated 2026", "Port View", "Garden View", "Spacious", "Up to 4 Guests"].includes(amenity),
   );
 }
-
-const LOBBY_PHOTOS = [
-  {
-    src: "/images/general/lobby_entry.jpg",
-    alt: "Lobby entrance and garden area",
-    label: "Entrance & Garden",
-  },
-  {
-    src: "/images/general/lobby2.jpg",
-    alt: "Lobby sitting area with refreshments",
-    label: "Morning Refreshments",
-  },
-];
-
-const LOBBY_IMAGES = LOBBY_PHOTOS.map((photo) => photo.src);
 
 export default function AccommodationPage() {
   const [lightbox, setLightbox] = useState<{ images: string[]; index: number } | null>(null);
@@ -351,49 +351,14 @@ export default function AccommodationPage() {
                 </div>
               ))}
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Lobby Area */}
-      <section className="py-20 sm:py-28 bg-sand">
-        <div className="w-full px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-[1fr_1.2fr] gap-10 lg:gap-14 items-center">
-            <div>
-              <p className="eyebrow mb-4">
-                Shared Lobby Area
-              </p>
-              <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl mb-6">
-                Start Your Day In The Lobby
-              </h2>
-              <p className="text-body-light leading-relaxed text-sm sm:text-base">
-                Our welcoming lobby area is available to all guests and is the
-                perfect place to begin your morning. You can find fresh water
-                and juice here to start your day before heading out to explore
-                Argostoli and the island.
-              </p>
-            </div>
-
-            <div className="grid sm:grid-cols-2 gap-4 sm:gap-5">
-              {LOBBY_PHOTOS.map((photo, index) => (
-                <div
-                  key={photo.src}
-                  className="relative h-56 sm:h-72 lg:h-80 overflow-hidden rounded-xl shadow-lg cursor-pointer group"
-                  onClick={() => setLightbox({ images: LOBBY_IMAGES, index })}
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={photo.src}
-                    alt={photo.alt}
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent opacity-80 group-hover:opacity-100 transition-opacity" />
-                  <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
-                    <p className="text-xs uppercase tracking-[0.18em] text-white/80 mb-1">
-                      Lobby
-                    </p>
-                    <p className="font-heading text-lg sm:text-xl">{photo.label}</p>
-                  </div>
+            <div className="mt-8 grid gap-3 md:grid-cols-3">
+              {PROPERTY_PERKS.map((perk) => (
+                <div key={perk.name} className="rounded-xl border border-white/15 bg-white/10 px-4 py-5 text-center">
+                  <span className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-accent/15 text-accent">
+                    {AMENITY_ICONS[perk.name]}
+                  </span>
+                  <p className="font-heading text-xl text-white">{perk.name}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-white/70">{perk.description}</p>
                 </div>
               ))}
             </div>
