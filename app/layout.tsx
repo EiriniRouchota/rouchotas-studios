@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import './globals.css';
-import { reviewConfig, siteName, siteUrl } from "./site-config";
+import { siteName, siteUrl } from "./site-config";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -115,16 +115,6 @@ export default function RootLayout({
                 latitude: 38.1693551,
                 longitude: 20.4979702,
               },
-              aggregateRating: {
-                "@type": "AggregateRating",
-                ratingValue: String(reviewConfig.overallRating),
-                bestRating: "10",
-                ratingCount: String(reviewConfig.reviewCount),
-                itemReviewed: {
-                  "@type": "LodgingBusiness",
-                  name: "Rouchotas Studios by Viktor",
-                },
-              },
               amenityFeature: [
                 { "@type": "LocationFeatureSpecification", name: "Free Wi-Fi" },
                 { "@type": "LocationFeatureSpecification", name: "Air Conditioning" },
@@ -136,7 +126,6 @@ export default function RootLayout({
                 { "@type": "LocationFeatureSpecification", name: "Elevator access" },
               ],
               numberOfRooms: 4,
-              sameAs: [reviewConfig.platformUrl],
             }),
           }}
         />
