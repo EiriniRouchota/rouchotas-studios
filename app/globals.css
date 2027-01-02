@@ -119,6 +119,11 @@ p {
   color: #e3c89b;
 }
 
+#guide-hero h1 {
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(150, 142, 142, 0.3);
+}
+
 .hero-primary {
   min-width: 11rem;
   color: #fff;

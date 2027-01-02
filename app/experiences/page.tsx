@@ -8,7 +8,7 @@ export default function ExperiencesPage() {
     <>
       <Header />
 
-      <section className="relative h-[42vh] min-h-[320px]">
+      <section id="guide-hero" className="relative h-[42vh] min-h-[320px]">
         <Image src="/images/general/experiences.jpg" alt="Kefalonia coastline" fill className="object-cover" priority />
         <div className="hero-overlay absolute inset-0" />
         <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center text-white">
