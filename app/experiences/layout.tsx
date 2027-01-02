@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { siteName } from "../site-config";
+import JsonLd from "../components/JsonLd";
+import { siteName, siteUrl } from "../site-config";
 
 export const metadata: Metadata = {
   title: "Rouchotas Local Guide - Explore Kefalonia",
@@ -19,6 +20,10 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: "/experiences",
+    languages: {
+      "en-GB": "/experiences",
+      "x-default": "/experiences",
+    },
   },
   openGraph: {
     title: `Rouchotas Local Guide | ${siteName}`,
@@ -26,6 +31,7 @@ export const metadata: Metadata = {
       "An authentic local guide to beaches, food, nature, boat trips and days out from Rouchotas Studios.",
     url: "/experiences",
     type: "website",
+    images: [{ url: "/images/general/experiences.jpg", alt: "Kefalonia coastline" }],
   },
   twitter: {
     card: "summary_large_image",
@@ -40,5 +46,19 @@ export default function ExperiencesLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+            { "@type": "ListItem", position: 2, name: "Rouchotas Local Guide", item: `${siteUrl}/experiences` },
+          ],
+        }}
+      />
+      {children}
+    </>
+  );
 }

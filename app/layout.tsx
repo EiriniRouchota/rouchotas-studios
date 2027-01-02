@@ -6,42 +6,36 @@ import { reviewConfig, siteName, siteUrl } from "./site-config";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Rouchotas Studios by Viktor | Argostoli, Kefalonia Accommodation 2026",
+    default: "Rouchotas Studios by Viktor | Accommodation in Argostoli, Kefalonia",
     template: "%s | Rouchotas Studios by Viktor",
   },
   description:
-    "Rouchotas Studios by Viktor - Fully equipped apartment studios in the centre of Argostoli, Kefalonia. Ideal accommodation for holidays 2026 in Greece. Sea views, free parking, and walking distance to beaches, restaurants & port.",
+    "Family-run self-catering studios in central Argostoli, Kefalonia, with harbour-view options, private balconies, kitchens, and easy access to the port and town.",
   keywords: [
-    "holidays 2026",
-    "greece",
-    "kefalonia hotels",
-    "argostoli studios",
-    "apartment studios",
-    "kefalonia accommodation",
-    "kefalonia apartments",
-    "argostoli accommodation",
-    "kefalonia greece holidays",
-    "ionian islands accommodation",
+    "accommodation in Argostoli",
+    "studios in Argostoli Kefalonia",
+    "harbour view accommodation Kefalonia",
+    "family-run accommodation Argostoli",
+    "self-catering studios Kefalonia",
     "rouchotas studios",
     "rouchotas studios by viktor",
-    "self catering kefalonia",
-    "studios argostoli kefalonia",
   ],
   authors: [{ name: siteName }],
   openGraph: {
-    title: "Rouchotas Studios by Viktor | Argostoli, Kefalonia Accommodation 2026",
+    title: "Rouchotas Studios by Viktor | Accommodation in Argostoli, Kefalonia",
     description:
-      "Fully equipped apartment studios in the centre of Argostoli, Kefalonia. Sea views, free parking, and walking distance to everything. Book your Greek island holiday 2026.",
+      "Family-run self-catering studios in central Argostoli, Kefalonia, with harbour-view options, kitchens, balconies, and easy access to the port.",
     url: siteUrl,
     siteName,
     locale: "en_GB",
     type: "website",
+    images: [{ url: "/images/hero/debossetbridge.jpeg", alt: "Argostoli harbour and De Bosset Bridge" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Rouchotas Studios by Viktor | Kefalonia, Greece",
     description:
-      "Apartment studios in the heart of Argostoli, Kefalonia. Perfect for holidays 2026 in Greece.",
+      "Family-run self-catering studios in the heart of Argostoli, Kefalonia.",
   },
   robots: {
     index: true,
@@ -56,6 +50,10 @@ export const metadata: Metadata = {
   },
   alternates: {
     canonical: "/",
+    languages: {
+      "en-GB": "/",
+      "x-default": "/",
+    },
   },
   icons: {
     icon: "/icon.svg",
@@ -100,7 +98,7 @@ export default function RootLayout({
               "@type": "LodgingBusiness",
               name: siteName,
               description:
-                "Fully equipped apartment studios in the centre of Argostoli, Kefalonia, Greece. Family-run since the late 1990s, renovated 2026.",
+                "Family-run self-catering studios in central Argostoli, Kefalonia, Greece, with harbour-view options, private balconies, and kitchens.",
               url: siteUrl,
               telephone: "+306931833057",
               email: "xarafragkia@gmail.com",
@@ -114,8 +112,8 @@ export default function RootLayout({
               },
               geo: {
                 "@type": "GeoCoordinates",
-                latitude: 38.1747,
-                longitude: 20.4895,
+                latitude: 38.1693551,
+                longitude: 20.4979702,
               },
               aggregateRating: {
                 "@type": "AggregateRating",
@@ -130,18 +128,15 @@ export default function RootLayout({
               amenityFeature: [
                 { "@type": "LocationFeatureSpecification", name: "Free Wi-Fi" },
                 { "@type": "LocationFeatureSpecification", name: "Air Conditioning" },
-                { "@type": "LocationFeatureSpecification", name: "Free Parking" },
+                { "@type": "LocationFeatureSpecification", name: "Public parking nearby" },
                 { "@type": "LocationFeatureSpecification", name: "Kitchen" },
                 { "@type": "LocationFeatureSpecification", name: "Private Balcony" },
                 { "@type": "LocationFeatureSpecification", name: "Sea View" },
+                { "@type": "LocationFeatureSpecification", name: "Secure luggage storage" },
+                { "@type": "LocationFeatureSpecification", name: "Elevator access" },
               ],
-              starRating: {
-                "@type": "Rating",
-                ratingValue: "3",
-              },
-              numberOfRooms: 7,
-              checkinTime: "14:00",
-              checkoutTime: "11:00",
+              numberOfRooms: 4,
+              sameAs: [reviewConfig.platformUrl],
             }),
           }}
         />

@@ -1,35 +1,40 @@
 import type { Metadata } from "next";
-import { siteName } from "../site-config";
+import JsonLd from "../components/JsonLd";
+import { siteName, siteUrl } from "../site-config";
 
 export const metadata: Metadata = {
   title: "Accommodation - Studios in Argostoli, Kefalonia",
   description:
-    "Browse our 7 fully equipped apartment studios in the centre of Argostoli, Kefalonia. Each with private balcony, air conditioning, kitchen, free Wi-Fi. Ideal kefalonia accommodation for holidays 2026.",
+    "Browse our self-catering studios in central Argostoli, Kefalonia, with private balconies, kitchens, air conditioning, Wi-Fi, and harbour-view options.",
   keywords: [
     "argostoli studios",
     "kefalonia accommodation",
     "apartment studios kefalonia",
     "kefalonia hotels",
     "self catering argostoli",
-    "holidays 2026 greece",
     "studios with sea view kefalonia",
-    "accomodation kefalonia",
+    "self-catering studios Argostoli",
   ],
   alternates: {
     canonical: "/accommodation",
+    languages: {
+      "en-GB": "/accommodation",
+      "x-default": "/accommodation",
+    },
   },
   openGraph: {
     title: `Accommodation | ${siteName} - Argostoli, Kefalonia`,
     description:
-      "7 fully equipped apartment studios in central Argostoli with sea views, balconies, and free parking. Book for holidays 2026.",
+      "Self-catering studios in central Argostoli with harbour-view options, balconies, kitchens, and easy access to the port.",
     url: "/accommodation",
     type: "website",
+    images: [{ url: "/images/4/room41.png", alt: "Studio bedroom at Rouchotas Studios" }],
   },
   twitter: {
     card: "summary_large_image",
     title: `Accommodation | ${siteName}`,
     description:
-      "7 fully equipped studios in Argostoli with kitchen, balcony, Wi-Fi, and sea or garden views.",
+      "Self-catering studios in Argostoli with kitchens, balconies, Wi-Fi, and harbour-view options.",
   },
 };
 
@@ -38,5 +43,19 @@ export default function AccommodationLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+            { "@type": "ListItem", position: 2, name: "Accommodation", item: `${siteUrl}/accommodation` },
+          ],
+        }}
+      />
+      {children}
+    </>
+  );
 }
