@@ -124,7 +124,7 @@ export default function HomePage() {
         </button>
         <div className="absolute inset-0 flex flex-col items-center justify-center px-5 text-center text-white z-[5]">
           <p className="mb-5 text-xs uppercase tracking-[0.24em] text-hero-champagne sm:text-sm sm:tracking-[0.32em]">Argostoli, Kefalonia</p>
-          <h1 className="max-w-5xl px-2 mb-6 font-heading text-5xl font-semibold leading-[0.95] text-hero-ivory drop-shadow-[0_2px_10px_rgba(0,0,0,0.38)] sm:text-7xl md:text-8xl lg:text-9xl">Your home by the Ionian Sea</h1>
+          <h1 className="max-w-5xl px-2 mb-6 font-heading text-5xl font-semibold leading-[0.95] text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.38)] sm:text-7xl md:text-8xl lg:text-9xl">Your home by the Ionian Sea</h1>
           <p className="max-w-2xl px-4 text-base font-light text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.34)] sm:text-xl lg:text-2xl">Beautiful studios. Authentic island hospitality.</p>
           <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 mt-9">
             <a href="#studios" className="button-primary hero-primary">Check Availability</a>
